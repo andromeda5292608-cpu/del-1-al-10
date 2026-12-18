@@ -1,0 +1,16 @@
+{
+  "name": "del-1-al-10",
+  "version": "1.0.0",
+  "private": true,
+  "description": "P\u00e1gina de pregunta del 1 al 10",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

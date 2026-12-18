@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f3ef">
+<meta name="robots" content="noindex, nofollow">
+<title>Del 1 al 10</title>
+<style>
+  :root{
+    --bg:#f6f3ef; --card:#ffffff; --ink:#2b2723; --muted:#7a716a; --line:#e6ded6;
+    --accent:#b5626b; --accent-dark:#94474f; --accent-soft:#f7e9ea; --ok:#3f7d5a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:radial-gradient(1200px 600px at 50% -10%, #fbeeee 0%, var(--bg) 55%);
+    color:var(--ink); min-height:100vh; min-height:100dvh;
+    display:flex; align-items:center; justify-content:center;
+    padding:24px 16px calc(24px + env(safe-area-inset-bottom));
+    -webkit-font-smoothing:antialiased;
+  }
+  .card{
+    width:100%; max-width:460px; background:var(--card); border-radius:24px;
+    box-shadow:0 1px 2px rgba(43,39,35,.04), 0 12px 40px rgba(43,39,35,.08);
+    padding:32px 22px 26px; border:1px solid rgba(230,222,214,.7);
+  }
+  .marca{width:44px;height:4px;border-radius:4px;background:var(--accent);margin:0 auto 22px;opacity:.85}
+  h1{
+    font-size:clamp(22px,5.6vw,28px); line-height:1.3; font-weight:650;
+    text-align:center; margin:0 0 8px; letter-spacing:-.01em; text-wrap:balance;
+  }
+  .sub{text-align:center;color:var(--muted);font-size:15px;margin:0 0 26px}
+  .escala{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+  .op{
+    appearance:none;-webkit-appearance:none; border:1.5px solid var(--line); background:#fbf9f7;
+    color:var(--ink); font-size:20px; font-weight:600; border-radius:16px;
+    min-height:60px; cursor:pointer; transition:transform .12s ease, background .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease;
+    touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+  }
+  .op:hover{border-color:#d6c8c0}
+  .op:active{transform:scale(.96)}
+  .op:focus-visible{outline:3px solid rgba(181,98,107,.35); outline-offset:2px}
+  .op[aria-pressed="true"]{
+    background:var(--accent); border-color:var(--accent); color:#fff;
+    box-shadow:0 6px 16px rgba(181,98,107,.28);
+  }
+  .extremos{display:flex;justify-content:space-between;gap:12px;margin:12px 2px 0;font-size:13px;color:var(--muted)}
+  .extremos span{max-width:48%}
+  .extremos span:last-child{text-align:right}
+  label.lbl{display:block;margin:26px 0 8px;font-size:15px;color:var(--ink);font-weight:500}
+  textarea{
+    width:100%; min-height:96px; resize:vertical; font:inherit; font-size:16px;
+    padding:12px 14px; border:1.5px solid var(--line); border-radius:14px; background:#fbf9f7; color:var(--ink);
+  }
+  textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(181,98,107,.15)}
+  .contador{text-align:right;font-size:12px;color:var(--muted);margin-top:4px}
+  button.enviar{
+    width:100%; margin-top:20px; min-height:54px; border:none; border-radius:16px;
+    background:var(--accent); color:#fff; font:inherit; font-size:17px; font-weight:600; cursor:pointer;
+    transition:background .15s ease, transform .12s ease, opacity .15s ease; touch-action:manipulation;
+  }
+  button.enviar:hover:not(:disabled){background:var(--accent-dark)}
+  button.enviar:active:not(:disabled){transform:scale(.98)}
+  button.enviar:disabled{opacity:.4;cursor:not-allowed}
+  .error{margin:14px 0 0;color:#a33a3a;font-size:14px;text-align:center;min-height:0}
+  .gracias{text-align:center;padding:18px 4px 10px}
+  .check{
+    width:72px;height:72px;border-radius:50%;background:var(--accent-soft);margin:0 auto 20px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .check svg{width:36px;height:36px;stroke:var(--accent);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+  .gracias h2{font-size:24px;margin:0 0 10px;font-weight:650}
+  .gracias p{color:var(--muted);font-size:16px;margin:0;line-height:1.5}
+  .oculto{display:none !important}
+  @media (min-width:420px){ .card{padding:38px 32px 30px} .op{min-height:64px} }
+  @media (prefers-reduced-motion:reduce){ *{transition:none !important} }
+</style>
+</head>
+<body>
+<main class="card">
+  <section id="formulario" aria-labelledby="pregunta">
+    <div class="marca" aria-hidden="true"></div>
+    <h1 id="pregunta">Del 1 al 10, ¿qué tanto quieres seguir con esta relación?</h1>
+    <p class="sub">Elige un número y toca «Enviar respuesta».</p>
+
+    <div class="escala" role="group" aria-label="Elige un número del 1 al 10">
+      <button type="button" class="op" data-v="1" aria-pressed="false">1</button>
+      <button type="button" class="op" data-v="2" aria-pressed="false">2</button>
+      <button type="button" class="op" data-v="3" aria-pressed="false">3</button>
+      <button type="button" class="op" data-v="4" aria-pressed="false">4</button>
+      <button type="button" class="op" data-v="5" aria-pressed="false">5</button>
+      <button type="button" class="op" data-v="6" aria-pressed="false">6</button>
+      <button type="button" class="op" data-v="7" aria-pressed="false">7</button>
+      <button type="button" class="op" data-v="8" aria-pressed="false">8</button>
+      <button type="button" class="op" data-v="9" aria-pressed="false">9</button>
+      <button type="button" class="op" data-v="10" aria-pressed="false">10</button>
+    </div>
+    <div class="extremos" aria-hidden="true">
+      <span>1 · No quiero seguir</span>
+      <span>10 · Quiero seguir totalmente</span>
+    </div>
+
+    <form id="form" novalidate>
+      <label class="lbl" for="comentario">¿Quieres agregar algo más? (opcional)</label>
+      <textarea id="comentario" name="comentario" maxlength="1000" placeholder="Escribe aquí si quieres…"></textarea>
+      <div class="contador"><span id="n">0</span>/1000</div>
+      <button type="submit" class="enviar" id="enviar" disabled>Enviar respuesta</button>
+      <p class="error" id="error" role="alert"></p>
+    </form>
+  </section>
+
+  <section id="gracias" class="gracias oculto" aria-live="polite" tabindex="-1">
+    <div class="check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h2>Gracias por responder.</h2>
+    <p>Tu respuesta fue enviada.</p>
+  </section>
+</main>
+<script>
+(function(){
+  var elegido = null, enviando = false, enviado = false;
+  var ops = Array.prototype.slice.call(document.querySelectorAll('.op'));
+  var enviar = document.getElementById('enviar');
+  var form = document.getElementById('form');
+  var comentario = document.getElementById('comentario');
+  var n = document.getElementById('n');
+  var error = document.getElementById('error');
+
+  ops.forEach(function(b){
+    b.addEventListener('click', function(){
+      if (enviando || enviado) return;
+      elegido = parseInt(b.getAttribute('data-v'), 10);
+      ops.forEach(function(o){ o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+      enviar.disabled = false;
+      error.textContent = '';
+    });
+  });
+
+  comentario.addEventListener('input', function(){ n.textContent = comentario.value.length; });
+
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    if (enviando || enviado) return;
+    if (!elegido) { error.textContent = 'Elige un número del 1 al 10.'; return; }
+    enviando = true;
+    enviar.disabled = true;
+    enviar.textContent = 'Enviando…';
+    error.textContent = '';
+    ops.forEach(function(o){ o.disabled = true; });
+
+    fetch('/api/responder', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ valor: elegido, comentario: comentario.value })
+    }).then(function(r){
+      return r.json().catch(function(){ return {}; }).then(function(d){ return { ok: r.ok && d && d.ok, d: d }; });
+    }).then(function(res){
+      if (res.ok) {
+        enviado = true;
+        document.getElementById('formulario').classList.add('oculto');
+        var g = document.getElementById('gracias');
+        g.classList.remove('oculto');
+        g.focus();
+        return;
+      }
+      throw new Error((res.d && res.d.mensaje) || '');
+    }).catch(function(e){
+      enviando = false;
+      enviar.disabled = false;
+      enviar.textContent = 'Enviar respuesta';
+      ops.forEach(function(o){ o.disabled = false; });
+      error.textContent = (e && e.message) || 'No pudimos enviar tu respuesta. Revisa tu conexión e inténtalo de nuevo.';
+    });
+  });
+})();
+</script>
+</body>
+</html>
